@@ -1,0 +1,76 @@
+/* Imagen tipo “card” */
+.product-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--cafe-claro);
+  background: rgba(255,255,255,0.06);
+}
+
+/* Píldoras coherentes con tu paleta */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .9rem;
+  border-radius: 999px;
+  border: 1px solid var(--dorado);
+  background-color: var(--cafe-oscuro);
+  color: var(--beige);
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.stock-ok { color: #1a7f37; font-weight: 700; }
+.stock-low { color: #b54708; font-weight: 700; }
+.stock-out { color: #b42318; font-weight: 700; }
+
+/* Separador más suave en fondo oscuro */
+.soft-hr {
+  border-color: rgba(255, 255, 255, 0.15);
+  opacity: 1;
+}
+
+/* Botón “volver” con mismo estilo que btn-category */
+.btn-back {
+  padding: 0.5rem 1.5rem;
+  color: var(--beige);
+  background-color: var(--cafe-oscuro);
+  border: 1px solid var(--dorado);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border-radius: .5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.btn-back:hover {
+  background-color: var(--dorado);
+  color: var(--cafe-oscuro);
+  transform: translateY(-2px);
+}
+
+/* Comentarios: texto en blanco SOLO dentro del cajón */
+.comments-box,
+.comments-box .comments-hint,
+.comments-box .comment-head,
+.comments-box .comment-body,
+.comments-box label {
+  color: #fff;
+}
+
+/* Fecha un pelín más suave */
+.comments-box .comment-date {
+  color: rgba(255,255,255,0.75);
+}
+
+/* Para que lo que escribes en el input se vea blanco */
+.comments-box .form-control {
+  color: #fff;
+}
+
+/* Placeholder legible */
+.comments-box .form-control::placeholder {
+  color: rgba(255,255,255,0.6);
+}
