@@ -1,78 +1,84 @@
-# [Nombre de la Aplicación]
+# PLANTAZON
 
 ## 👥 Miembros del Equipo
 | Nombre y Apellidos | Correo URJC | Usuario GitHub |
 |:--- |:--- |:--- |
-| [Nombre 1] | [email1]@alumnos.urjc.es | [User1] |
-| [Nombre 2] | [email2]@alumnos.urjc.es | [User2] |
-| [Nombre 3] | [email3]@alumnos.urjc.es | [User3] |
-| [Nombre 4] | [email4]@alumnos.urjc.es | [User4] |
+| Álvaro Fuente González | a.fuente.2023@alumnos.urjc.es | alvaroSource |
+| Darío García Gómez | d.garciago.2023@alumnos.urjc.es | dariogarciagomez |
+| Arturo Vinuesa Domínguez | a.vinuesad.2023@alumnos.urjc.es | arturovinuesaa |
+| Eduardo Fernández Sanz | e.fernandezs.2023@alumnos.urjc.es | edufdezz |
 
 ---
 
 ## 🎭 **Preparación 1: Definición del Proyecto**
 
 ### **Descripción del Tema**
+La aplicación creada se trata de un e-commerce destinado a la jardinería, la aplicación muestra distintos productos de diferentes categorías a elegir de temática de jardinería y botánica.
 [Escribe aquí una descripción breve y concisa de qué trata tu aplicación, el sector al que pertenece y qué valor aporta al usuario].
 
 ### **Entidades**
 Indicar las entidades principales que gestionará la aplicación y las relaciones entre ellas:
 
-1. **[Entidad 1]**: [Ej: Usuario]
-2. **[Entidad 2]**: [Ej: Producto]
-3. **[Entidad 3]**: [Ej: Pedido]
-4. **[Entidad 4]**: [Ej: Categoría]
+1. **Usuario**
+2. **Producto**
+3. **Carrito**
+4. **Categoría**
+5. **Etiqueta**
+6. **Pedido**
+7. **Reseña**
 
 **Relaciones entre entidades:**
-- [Ej: Usuario - Pedido: Un usuario puede tener múltiples pedidos (1:N)]
-- [Ej: Pedido - Producto: Un pedido puede contener múltiples productos y un producto puede estar en múltiples pedidos (N:M)]
-- [Ej: Producto - Categoría: Un producto pertenece a una categoría (N:1)]
-- [Descripción de otras relaciones relevantes]
-
+- Usuario - Carrito: Un usuario puede tener un carrito (1:1).
+- Usuario - Pedido: Un usuario puede tener varios pedidos (1:N).
+- Carrito - Producto: Un carrito puede tener varios productos (1:N).
+- Producto - Etiqueta: Un producto puede tener varias etiquetas y una etiqueta puede pertenecer a varios productos (N:M).
+- Pedido - Producto: Un pedido puede tener varios productos (1:N).
+- Categoria - Producto: Una categoría puede tener varios productos (1:N).
+- Producto - Reseña: Un producto puede tener varias reseñas (1:N).
 ### **Permisos de los Usuarios**
-Describir los permisos de cada tipo de usuario e indicar de qué entidades es dueño:
 
 * **Usuario Anónimo**: 
-  - Permisos: [Ej: Visualización de catálogo, búsqueda de productos, registro]
-  - No es dueño de ninguna entidad
+  - Permisos: Visualización de catálogo, búsqueda de productos, registro, gestion de productos del carrito.
+  - Es dueño de su Carrito.
 
 * **Usuario Registrado**: 
-  - Permisos: [Ej: Gestión de perfil, realizar pedidos, crear valoraciones]
-  - Es dueño de: [Ej: Sus propios Pedidos, su Perfil de Usuario, sus Valoraciones]
+  - Permisos: Gestión de perfil, realización y gestión de pedidos, crear reseñas. 
+  - Es dueño de: Sus propios Pedidos, su Perfil de Usuario, sus Reseñas.
 
 * **Administrador**: 
-  - Permisos: [Ej: Gestión completa de productos (CRUD), visualización de estadísticas, moderación de contenido]
-  - Es dueño de: [Ej: Productos, Categorías, puede gestionar todos los Pedidos y Usuarios]
+  - Permisos: Gestión completa de productos (CRUD), visualización de estadísticas, moderación de contenido, gestión de usuarios.
+  - Es dueño de: Productos, Categorías, puede gestionar todos los Pedidos y Usuarios
 
 ### **Imágenes**
 Indicar qué entidades tendrán asociadas una o varias imágenes:
 
-- **[Entidad con imágenes 1]**: [Ej: Usuario - Una imagen de avatar por usuario]
-- **[Entidad con imágenes 2]**: [Ej: Producto - Múltiples imágenes por producto (galería)]
-- **[Entidad con imágenes 3]**: [Ej: Categoría - Una imagen representativa por categoría]
+- **Usuario**: Una imagen de avatar por usuario
+- **Producto**: Múltiples imágenes por producto (carrusel)
+- **Reseña**: Puede tener una imagen cada reseña.
 
 ### **Gráficos**
 Indicar qué información se mostrará usando gráficos y de qué tipo serán:
 
-- **Gráfico 1**: [Ej: Ventas mensuales - Gráfico de barras]
-- **Gráfico 2**: [Ej: Productos más vendidos - Gráfico de tarta/circular]
-- **Gráfico 3**: [Ej: Evolución de usuarios registrados - Gráfico de líneas]
-- **Gráfico 4**: [Ej: Distribución de pedidos por categoría - Gráfico de barras horizontales]
+- **Productos más comprados**: Ventas mensuales dividas por categoría - Gráfico de tarta.
+- **Productos por etiqueta**: Etiquetas más vendidas - Gráfico de tarta.
+- **Ventas mensuales**: Evolución de ventas por mes - Gráfico de barras.
+- **Relación visitas-compra**: Número de compras en comparación a usuarios que han visitado la página - Gráfico de líneas.
+- **Gráfico de reseñas**: Reseñas de un producto a lo largo del tiempo - Gráfico de líneas.
 
 ### **Tecnología Complementaria**
 Indicar qué tecnología complementaria se empleará:
 
-- [Ej: Envío de correos electrónicos automáticos mediante JavaMailSender]
-- [Ej: Generación de PDFs de facturas usando iText o similar]
-- [Ej: Sistema de autenticación OAuth2 o JWT]
-- [Otras tecnologías externas que se integrarán]
+- Envío de correos electrónicos automáticos mediante JavaMailSender.
+- Generación de PDFs de facturas usando iText o similar.
+- Sistema de autenticación OAuth2.
+- Generar gráficas con JFreeChart.
 
 ### **Algoritmo o Consulta Avanzada**
 Indicar cuál será el algoritmo o consulta avanzada que se implementará:
 
-- **Algoritmo/Consulta**: [Ej: Sistema de recomendaciones basado en el historial de compras del usuario]
-- **Descripción**: [Ej: Analiza los productos comprados previamente y sugiere productos similares o complementarios utilizando filtrado colaborativo]
-- **Alternativa**: [Ej: Consulta compleja que agrupe ventas por categoría, mes y región, con cálculo de tendencias]
+- **Algoritmo**: Sistema de recomendaciones basado en el historial de compras del usuario.
+- **Descripción**: Analiza los productos comprados previamente y sugiere productos similares o complementarios basandose en las etiquetas del producto.
+- **Alternativa**: Consulta compleja que agrupe ventas por reseñas.
 
 ---
 
@@ -94,9 +100,37 @@ Diagrama que muestra cómo se navega entre las diferentes páginas de la aplicac
 #### **1. Página Principal / Home**
 ![Página Principal](images/home-page.png)
 
-> [Descripción breve: Ej: "Página de inicio que muestra los productos destacados, categorías principales y un banner promocional. Incluye barra de navegación y acceso a registro/login para usuarios no autenticados."]
+> Página de inicio que muestra el catálogo de productos con filtrado por categorías (Cuidado, Plantas, Suelo, Herramientas, Inspiración, Guardados). Incluye barra lateral de navegación, barra de búsqueda superior y acceso al carrito y perfil de usuario. Los productos se muestran en tarjetas con imagen, nombre, precio y opción de añadir al carrito.
 
-#### **AQUÍ AÑADIR EL RESTO DE PÁGINAS**
+#### **2. Página de Inicio de Sesión / Login**
+![Página de Login](images/login-page.png)
+
+> Página de autenticación que permite a los usuarios iniciar sesión o registrarse en la aplicación. Incluye formularios con validación para email y contraseña, opción de suscripción a novedades, y una interfaz con pestañas deslizantes para alternar entre inicio de sesión y registro.
+
+#### **3. Página de Detalle de Producto**
+![Página de Producto](images/product-page.png)
+
+> Página que muestra información detallada de un producto específico: galería de imágenes con navegación por puntos, información del producto (nombre, descripción, etiquetas, precio con descuento), selector de cantidad, botones de compra y añadir al carrito. Incluye sección de productos recomendados y valoraciones de usuarios con gráficos de barras y comentarios.
+
+#### **4. Página del Carrito**
+![Página de Carrito](images/cart-page.png)
+
+> Página que muestra el carrito de compra con los productos seleccionados. Cada producto incluye imagen, nombre, tamaño, precio, controles de cantidad y opción de eliminar. Panel lateral con resumen del pedido (subtotal, envío, total) y botón para tramitar el pedido.
+
+#### **5. Página de Pedidos**
+![Página de Pedidos](images/order-page.png)
+
+> Página que muestra el historial de pedidos del usuario. Cada pedido incluye número de orden, fecha, estado (entregado, en proceso, etc.), precio total, cantidad de productos y botón expandible para ver detalles. Los detalles incluyen imágenes de productos, cantidades, precios individuales, resumen con subtotal y envío, y opciones para volver a comprar o dejar opinión.
+
+#### **6. Página de Perfil de Usuario**
+![Página de Usuario](images/user-page.png)
+
+> Página de gestión del perfil del usuario que permite editar datos personales (nombre de usuario, correo, contraseña, dirección de envío) y configurar preferencias de cuenta (notificaciones por email, modo oscuro, recibir ofertas). Incluye botones para guardar cambios o eliminar cuenta.
+
+#### **7. Página de Administrador**
+![Página de Administrador](images/admin-page.png)
+
+> Panel de administración que permite gestionar productos (añadir, modificar, eliminar), visualizar estadísticas de ventas mediante gráficos, gestionar usuarios y moderar contenido. Incluye barra de búsqueda para productos y acceso rápido a todas las funcionalidades administrativas.
 
 ---
 

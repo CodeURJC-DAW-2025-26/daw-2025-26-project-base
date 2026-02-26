@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pedidos - PlantaZon</title>
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/components.css">
+    <link rel="stylesheet" href="/styles/order.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        {{>header}}
+
+        <!-- Main Content (Full Width) -->
+        <main class="main-content">
+            <!-- Orders Section -->
+            <div class="content-body">
+                <h1 class="page-title">Mis Pedidos</h1>
+
+                {{#orders}}
+                <div class="order-card {{#isCollapsed}}collapsed{{/isCollapsed}}">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3>Pedido #{{orderNumber}}</h3>
+                            <p class="order-date">Realizado el {{orderDate}}</p>
+                        </div>
+                        <div class="order-status-right">
+                            <span class="status-badge {{statusClass}}">{{statusText}}</span>
+                            <span class="order-total">€{{total}}</span>
+                            <span class="product-count">{{itemCount}} productos</span>
+                        </div>
+                    </div>
+
+                    <div class="order-details">
+                        {{#items}}
+                        <div class="order-item">
+                            <div class="item-image">
+                                <img src="{{imageUrl}}" alt="{{name}}">
+                            </div>
+                            <div class="item-info">
+                                <h4>{{name}}</h4>
+                                <p class="item-subtitle">Cantidad: {{quantity}}</p>
+                                <p class="item-price">€{{price}} c/u</p>
+                            </div>
+                            {{#canReview}}
+                            <div class="item-actions">
+                                <button class="btn btn-secondary btn-sm">Dejar opinión</button>
+                            </div>
+                            {{/canReview}}
+                        </div>
+                        {{/items}}
+
+                        <div class="order-summary">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span>€{{subtotal}}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Envío</span>
+                                <span class="free-shipping">{{shipping}}</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span>€{{total}}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="expand-btn">
+                        <i class="fa-solid fa-chevron-{{#isCollapsed}}down{{/isCollapsed}}{{^isCollapsed}}up{{/isCollapsed}}"></i>
+                    </button>
+                </div>
+                {{/orders}}
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/order.js"></script>
+
+    {{>footer}}
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - PlantaZon</title>
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/components.css">
+    <link rel="stylesheet" href="/styles/cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        {{>header}}
+
+        <!-- Main -->
+        <main class="main-content">
+            <!-- Cart Section -->
+            <div class="content-body">
+                <h1 class="page-title">Tu Carrito</h1>
+                <p class="page-subtitle">Revisa tus plantas antes de llevarlas a casa</p>
+
+                <div class="cart-layout">
+                    <!-- Cart Items List -->
+                    <div class="cart-items">
+                        {{#cart.items}}
+                        <div class="cart-item">
+                            <div class="item-image">
+                                <img src="{{product.mainImage}}" alt="{{product.name}}">
+                            </div>
+                            <div class="item-details">
+                                <h3>{{product.name}}</h3>
+                                <div class="item-price">€{{formattedPrice}}</div>
+                            </div>
+                            <div class="item-actions">
+                                <div class="quantity-control">
+                                    <form action="/cart/remove/{{product.id}}" method="post" style="display:inline;">
+                                        <button class="qty-btn" type="submit"><i class="fa-solid fa-minus"></i></button>
+                                    </form>
+                                    <span class="qty-val">{{quantity}}</span>
+                                    <form action="/cart/add" method="post" style="display:inline;">
+                                        <input type="hidden" name="productId" value="{{product.id}}"> 
+                                        <button class="qty-btn" type="submit"><i class="fa-solid fa-plus"></i></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        {{/cart.items}}
+                        {{^cart.hasItems}}
+                        <div class="empty-cart-message">
+                            <i class="fa-solid fa-basket-shopping" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                            <p>No hay productos en el carrito.</p>
+                            <a href="/" class="btn-buy" style="margin-top: 1rem; display: inline-block;">Ir a comprar</a>
+                        </div>
+                        {{/cart.hasItems}}
+                    </div>
+
+                    <!-- Checkout Summary -->
+                    {{#cart.hasItems}}
+                    <div class="cart-summary">
+                        <h2>Resumen del pedido</h2>
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>€{{cart.formattedSubTotal}}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Envío</span>
+                            <span>€{{cart.formattedShippingCost}}</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>€{{cart.formattedTotalPrice}}</span>
+                        </div>
+                        <a href="/order">
+                            <button class="checkout-btn">
+                                Tramitar pedido <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </a>
+                    </div>
+                    {{/cart.hasItems}}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    {{>footer}}
+</body>
+
+</html>
