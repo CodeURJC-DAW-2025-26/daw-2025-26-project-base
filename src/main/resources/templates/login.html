@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantaZon</title>
+    <link rel="stylesheet" href="/styles/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="login-card mode-login">
+            <div class="header">
+                <div class="logo-wrap brand-logo-wrap">
+                    <img class="logo brand-logo" src="../static/images/logoDAW.png" alt="Logo PlantaZon">
+                </div>
+            </div>
+
+            <!-- Botones de arriba -->
+            <div class="tabs">
+                <div id="tab-login" class="tab-btn">Iniciar sesión</div>
+                <div id="tab-register" class="tab-btn">Registrarse</div>
+                <!-- Barra negra que se mueve -->
+                <div class="tab-indicator"></div>
+            </div>
+
+            <!-- Contenedor del slider -->
+            <div class="forms-wrapper">
+                <div class="forms-slider">
+
+                    <!-- Login -->
+                    <form class="auth-form" action="/login" method="POST">
+                        <div class="input-group">
+                            <label>Usuario</label>
+                            <input type="text" name="username" placeholder="Tu usuario..." required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Contraseña</label>
+                            <input type="password" name="password" placeholder="Tu contraseña..." required>
+                        </div>
+
+                        <div class="options">
+                            <input type="checkbox" id="news-login">
+                            <label for="news-login">Suscribirme a novedades</label>
+                        </div>
+
+                        <button type="submit">Entrar</button>
+                    </form>
+
+                    <!-- Registro -->
+                    <form class="auth-form" action="/register" method="POST">
+                        <div class="input-group">
+                            <label>Nombre:</label>
+                            <input type="text" name="name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Email:</label>
+                            <input type="email" name="email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Contraseña:</label>
+                            <input type="password" name="password" required>
+                        </div>
+
+                        <button type="submit">Crear cuenta</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>
