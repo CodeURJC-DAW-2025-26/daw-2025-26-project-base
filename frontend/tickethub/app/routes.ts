@@ -10,6 +10,7 @@ export default [
         route("/admin/events/create", "routes/admin/create-event.tsx"),
         route("/admin/events/edit/:id", "routes/admin/edit-event.tsx"),
         route("/admin/users", "routes/admin/manage-users.tsx"),
+        route("/admin/events/:id/sessions", "routes/admin/manage-sessions.tsx"),
         route("/admin/users/edit/:id", "routes/admin/edit-user.tsx")
     ]),
 ] satisfies RouteConfig;
